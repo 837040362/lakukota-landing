@@ -58,7 +58,7 @@
  const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnZnZicmR1dXd1ZGx5cW9vb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NTM3MzYsImV4cCI6MjEwNTIyOTczNn0.sihE5JfPMG2t1wQROnY0fjmqcmY_jcONqPNJbRm2p0';
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const categoryKey=v=>v==='Hotel & Hospitality'?'hotel':v==='Food & Beverage'?'fnb':'venue';
- const todayKey=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][new Date().getDay()];
+ const todayKey=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'long'}).format(new Date()).toLowerCase();
  function hoursText(hours){
   const slots=hours?.[todayKey]||[];
   return slots.length?slots.map(x=>x.open+'–'+x.close).join(', '):'Tutup hari ini';
