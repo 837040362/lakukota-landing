@@ -161,9 +161,7 @@
 .directory-promo h2 span{color:var(--gold)}
 .directory-promo p{color:var(--muted);max-width:530px}
 .directory-promo .preview-note{display:inline-block;margin-top:12px;padding:7px 10px;border:1px solid rgba(255,230,129,.35);color:#fff1b2;font-size:.68rem;letter-spacing:.08em}
-.directory-preview{position:relative;padding:10px;border:1px solid rgba(255,230,129,.4);background:rgba(5,14,40,.45);box-shadow:0 20px 48px rgba(0,0,0,.2)}
-.directory-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border:1px solid rgba(255,255,255,.15)}
-.directory-preview:after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,230,129,.18);pointer-events:none}
+.directory-preview{position:relative;display:block;min-height:310px;padding:10px;border:1px solid rgba(255,230,129,.4);background:rgba(5,14,40,.45);box-shadow:0 20px 48px rgba(0,0,0,.2);overflow:hidden;text-decoration:none}.directory-map-art{position:absolute;inset:10px;overflow:hidden;background-color:#dce5df;background-image:linear-gradient(28deg,transparent 46%,rgba(255,255,255,.95) 47%,rgba(255,255,255,.95) 49%,transparent 50%),linear-gradient(112deg,transparent 38%,rgba(255,255,255,.9) 39%,rgba(255,255,255,.9) 41%,transparent 42%),linear-gradient(4deg,transparent 65%,rgba(255,255,255,.95) 66%,rgba(255,255,255,.95) 68%,transparent 69%),linear-gradient(145deg,transparent 20%,rgba(194,207,193,.8) 21%,rgba(194,207,193,.8) 35%,transparent 36%)}.directory-map-art:before,.directory-map-art:after{content:"";position:absolute;background:#294991;border:3px solid #fff;border-radius:50% 50% 50% 0;width:17px;height:17px;transform:rotate(-45deg);box-shadow:0 4px 10px rgba(0,0,0,.25)}.directory-map-art:before{left:27%;top:32%}.directory-map-art:after{left:65%;top:58%}.directory-map-label{position:absolute;left:16px;bottom:16px;padding:10px 13px;background:rgba(16,29,70,.94);color:#fff;font-size:.75rem;letter-spacing:.08em}.directory-map-label strong{display:block;color:var(--gold);font-size:1rem;margin-bottom:2px}
 .directory-promo .btn{margin-top:16px}
 @media(max-width:760px){.directory-promo{padding:56px 0}.directory-promo-grid{grid-template-columns:1fr;gap:28px}}
 
@@ -225,9 +223,7 @@
    <a class="btn" href="/partner/directory">LIHAT DIRECTORY PREVIEW ↗</a>
    <div class="preview-note">PREVIEW DIREKTORI · DATA ILUSTRATIF</div>
   </div>
-  <a class="directory-preview" href="/partner/directory" aria-label="Buka preview LAKUKOTA Partner Directory">
-   <img src="https://images.pexels.com/photos/4386326/pexels-photo-4386326.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Ilustrasi peta dan penjelajahan lokasi" loading="lazy">
-  </a>
+  <a class="directory-preview" href="/partner/directory" aria-label="Buka preview LAKUKOTA Partner Directory"><div class="directory-map-art" aria-hidden="true"></div><div class="directory-map-label"><strong>LAKUKOTA PARTNER DIRECTORY</strong>Temukan tempat · Jelajahi pengalaman</div></a>
  </div>
 </section>
 
