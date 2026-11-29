@@ -45,15 +45,38 @@
 <footer class="footer"><div><strong>LAKUKOTA × PARTNER</strong><br>Make Your Place Playable</div><div>lakukota.com · Yogyakarta</div></footer>
 </div>
 <script>
-(function(){
- const buttons=[...document.querySelectorAll('.filter')],cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty'),locateBtn=document.getElementById('locateMe'),locationStatus=document.getElementById('locationStatus');
+(async function(){
+ const buttons=[...document.querySelectorAll('.filter')]; let cards=[...document.querySelectorAll('.card')],search=document.getElementById('search'),count=document.getElementById('count'),empty=document.getElementById('empty'),locateBtn=document.getElementById('locateMe'),locationStatus=document.getElementById('locationStatus');
  let category='all',userPosition=null,userMarker=null,userCircle=null,partnerMarkers=[];
- const places=[
+ let places=[
   {coords:[-7.7832,110.3671],name:'Contoh Partner Hotel',type:'Hotel & Hospitality',quest:'Jejak di Balik Lobi',duration:'20–30 menit',hours:'08.00–21.00',age:'Family',reward:'Contoh benefit dari partner',status:'Contoh listing'},
   {coords:[-7.8014,110.3648],name:'Contoh Coffee Shop',type:'Food & Beverage',quest:'Cerita di Meja Sebelah',duration:'10–15 menit',hours:'10.00–22.00',age:'Semua Umur',reward:'Contoh menu / penawaran khusus',status:'Contoh listing'},
   {coords:[-7.8091,110.3732],name:'Contoh Ruang Aktivitas',type:'Venue & Aktivitas',quest:'Ruang yang Menyimpan Petunjuk',duration:'30–45 menit',hours:'09.00–18.00',age:'13+',reward:'Contoh merchandise / privilege',status:'Contoh listing'},
   {coords:[-7.7878,110.3667],name:'Warung Serodja · Demo',type:'Food & Beverage',quest:'Hidden Menu',duration:'5–10 menit',hours:'Belum ditetapkan',age:'Semua Umur',reward:'Mengikuti kesepakatan mitra',status:'Demo · Belum terverifikasi',questCode:'WARUNG_SERODJA_001'}
  ];
+ const SUPABASE_URL='https://pgfvbrduuwudlyqooove.supabase.co';
+ const SUPABASE_ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBnZnZicmR1dXd1ZGx5cW9vb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODk2NTM3MzYsImV4cCI6MjEwNTIyOTczNn0.sihE5JfPMG2t1wQROnY0fjmqcmY_jcONqPNJbRm2p0';
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const categoryKey=v=>v==='Hotel & Hospitality'?'hotel':v==='Food & Beverage'?'fnb':'venue';
+ const todayKey=['sunday','monday','tuesday','wednesday','thursday','friday','saturday'][new Date().getDay()];
+ function hoursText(hours){
+  const slots=hours?.[todayKey]||[];
+  return slots.length?slots.map(x=>x.open+'–'+x.close).join(', '):'Tutup hari ini';
+ }
+ try{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/rpc/partner_public_directory',{method:'POST',headers:{apikey:SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'});
+  if(!response.ok) throw new Error('Directory API '+response.status);
+  const live=await response.json();
+  if(Array.isArray(live)){
+   const valid=live.filter(x=>x.listing && x.listing.published && x.quest);
+   if(valid.length){
+    places=valid.map(x=>({coords:[Number(x.listing.latitude),Number(x.listing.longitude)],name:x.partner_name,type:x.listing.category,quest:x.quest.title,duration:x.listing.duration||'—',hours:hoursText(x.listing.operating_hours),age:x.listing.age_class||'Semua Umur',reward:x.listing.reward_label||'Mengikuti kesepakatan mitra',status:x.listing.listing_status||'Aktif',questCode:x.quest.quest_code,hero:x.listing.hero_url,address:x.listing.address,description:x.listing.public_description}));
+    const container=document.getElementById('cards');
+    container.innerHTML=valid.map((x,i)=>{const l=x.listing,q=x.quest;const cat=categoryKey(l.category);const href='https://beta.lakukota.com/partner?q='+encodeURIComponent(q.quest_code)+'&entry=1';return '<article class="card" data-category="'+cat+'" data-search="'+esc([x.partner_name,l.category,q.title,l.address].join(' ')).toLowerCase()+'"><div class="cover '+cat+'" '+(l.hero_url?'style="background-image:linear-gradient(0deg,rgba(5,12,32,.45),rgba(5,12,32,.05)),url(\''+esc(l.hero_url)+'\');background-size:cover;background-position:center"':'')+'><small>'+esc(l.category)+'</small></div><div class="card-body"><div class="place-type">'+esc(l.category)+'</div><h3>'+esc(x.partner_name)+'</h3><p class="quest-name">'+esc(q.title)+'</p>'+(l.public_description?'<p>'+esc(l.public_description)+'</p>':'')+'<div class="meta"><div><span>Durasi bermain</span><strong>'+esc(l.duration||'—')+'</strong></div><div><span>Jam operasional</span><strong>'+esc(hoursText(l.operating_hours))+'</strong></div></div><div class="age">'+esc(l.age_class||'Semua Umur')+'</div><p class="reward"><b>Reward:</b> '+esc(l.reward_label||'Mengikuti kesepakatan mitra')+'</p><p class="reward" style="border:0;padding-top:0;margin-top:4px">'+esc(l.address||'')+'</p><a href="'+href+'" class="quest-entry-btn">MASUKI QUEST <span aria-hidden="true">↗</span></a></div></article>'}).join('');
+    cards=[...document.querySelectorAll('.card')];
+   }
+  }
+ }catch(error){console.warn('Directory live data unavailable; showing demo fallback.',error)}
  function distanceKm(a,b){return L.latLng(a).distanceTo(L.latLng(b))/1000}
  function distanceText(km){return km<1?Math.round(km*1000)+' m':km.toFixed(1).replace('.',',')+' km'}
  function render(){
