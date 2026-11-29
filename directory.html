@@ -85,9 +85,8 @@
   locateBtn.disabled=true;locateBtn.textContent='MENCARI LOKASI…';locationStatus.textContent='Menunggu izin lokasi dari browser…';
   navigator.geolocation.getCurrentPosition(pos=>{
    userPosition=[pos.coords.latitude,pos.coords.longitude];
-   if(userMarker)map.removeLayer(userMarker);if(userCircle)map.removeLayer(userCircle);
+   if(userMarker)map.removeLayer(userMarker);
    userMarker=L.marker(userPosition,{icon:L.divIcon({className:'',html:'<div class="user-dot"></div>',iconSize:[22,22],iconAnchor:[11,11]})}).addTo(map).bindPopup('Lokasi Anda');
-   userCircle=L.circle(userPosition,{radius:2500,color:'#2585ff',weight:1,fillColor:'#2585ff',fillOpacity:.07}).addTo(map);
    map.setView(userPosition,13);
    places.forEach((p,i)=>{const d=distanceKm(userPosition,p.coords),el=document.getElementById('pinDistance'+i);if(el)el.innerHTML='<div style="margin-top:8px;color:#3159a5;font-size:11px"><b>'+distanceText(d)+'</b> dari lokasi Anda</div>'});
    locationStatus.textContent='Lokasi ditemukan. Pilih radius untuk menyaring mitra terdekat.';
