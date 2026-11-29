@@ -153,6 +153,20 @@
 .faq-item p{font-size:.9rem;color:var(--muted);margin:0}
 @media(max-width:760px){.faq-grid{grid-template-columns:1fr}}
 
+
+/* Partner Directory preview promotion */
+.directory-promo{padding:76px 0;background:linear-gradient(120deg,#101f4d 0%,#172d68 52%,#203b88 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.directory-promo-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.directory-promo h2{font-size:clamp(2.1rem,4.4vw,3.6rem);line-height:1.03;letter-spacing:-.045em;margin:14px 0 18px}
+.directory-promo h2 span{color:var(--gold)}
+.directory-promo p{color:var(--muted);max-width:530px}
+.directory-promo .preview-note{display:inline-block;margin-top:12px;padding:7px 10px;border:1px solid rgba(255,230,129,.35);color:#fff1b2;font-size:.68rem;letter-spacing:.08em}
+.directory-preview{position:relative;padding:10px;border:1px solid rgba(255,230,129,.4);background:rgba(5,14,40,.45);box-shadow:0 20px 48px rgba(0,0,0,.2)}
+.directory-preview img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border:1px solid rgba(255,255,255,.15)}
+.directory-preview:after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,230,129,.18);pointer-events:none}
+.directory-promo .btn{margin-top:16px}
+@media(max-width:760px){.directory-promo{padding:56px 0}.directory-promo-grid{grid-template-columns:1fr;gap:28px}}
+
 </style>
 </head>
 <body>
@@ -199,6 +213,23 @@
 <article class="sector" style="--sector-image:url('https://images.pexels.com/photos/14025913/pexels-photo-14025913.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900')"><small>02 / HOSPITALITY</small><h3>Hotel</h3><p>Aktivitas tamu, eksplorasi fasilitas, dan cerita tentang lingkungan sekitar.</p></article>
 <article class="sector" style="--sector-image:url('https://images.pexels.com/photos/18356313/pexels-photo-18356313.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900')"><small>03 / RETAIL</small><h3>Retail &amp; Store</h3><p>Penemuan produk, tantangan ringan, dan pengalaman berbelanja yang berbeda.</p></article>
 <article class="sector" style="--sector-image:url('https://images.pexels.com/photos/35086543/pexels-photo-35086543.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900')"><small>04 / PLACES</small><h3>Venue &amp; Destination</h3><p>Eksplorasi ruang, sejarah, budaya, komunitas, dan misteri lokal.</p></article></div></div></section>
+
+
+<section class="directory-promo" id="partner-directory-promo">
+ <div class="wrap directory-promo-grid">
+  <div>
+   <div class="eyebrow">LAKUKOTA Partner Directory</div>
+   <h2>Your place,<br><span>discoverable.</span></h2>
+   <p>Partner terkurasi berkesempatan tampil di peta interaktif LAKUKOTA Partner Directory. Pengunjung dapat menemukan tempat, melihat Quest yang tersedia, mengenal reward, serta merencanakan pengalaman yang ingin dijelajahi.</p>
+   <p>Lebih dari sekadar tercantum dalam daftar, tempat Anda menjadi bagian dari peta pengalaman yang dapat ditemukan oleh calon pengunjung.</p>
+   <a class="btn" href="/partner/directory">LIHAT DIRECTORY PREVIEW ↗</a>
+   <div class="preview-note">PREVIEW DIREKTORI · DATA ILUSTRATIF</div>
+  </div>
+  <a class="directory-preview" href="/partner/directory" aria-label="Buka preview LAKUKOTA Partner Directory">
+   <img src="https://images.pexels.com/photos/4386326/pexels-photo-4386326.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Ilustrasi peta dan penjelajahan lokasi" loading="lazy">
+  </a>
+ </div>
+</section>
 
 <section class="section package-section" id="paket-partner">
 <div class="wrap">
