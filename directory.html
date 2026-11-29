@@ -100,9 +100,29 @@
  buttons.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));render()}));
  search.addEventListener('input',render);
  if(!window.L){locationStatus.textContent='Peta gagal dimuat. Periksa koneksi internet.';return}
- const map=L.map('partnerMap',{scrollWheelZoom:true}).setView([-7.7972,110.3688],13);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+ const map=L.map('partnerMap',{scrollWheelZoom:true,zoomControl:true}).setView([-7.7972,110.3688],13);
+ const tileSources=[
+  {url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',options:{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}},
+  {url:'https://a.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png',options:{maxZoom:20,subdomains:'abcd',attribution:'&copy; OpenStreetMap &copy; CARTO'}}
+ ];
+ let activeTileLayer=null,tileFallbackIndex=0;
+ function loadTileSource(index){
+  if(index>=tileSources.length){locationStatus.textContent='Peta dasar tidak dapat dimuat. Periksa koneksi atau pemblokir konten browser.';return}
+  if(activeTileLayer)map.removeLayer(activeTileLayer);
+  const source=tileSources[index];
+  const layer=L.tileLayer(source.url,source.options);
+  let loaded=false;
+  layer.once('load',()=>{loaded=true;locationStatus.textContent='Peta siap digunakan. Scroll mouse untuk zoom.'});
+  layer.on('tileerror',()=>{
+   if(!loaded&&index===tileFallbackIndex){tileFallbackIndex=index+1;loadTileSource(index+1)}
+  });
+  activeTileLayer=layer;
+  layer.addTo(map);
+  setTimeout(()=>{if(!loaded&&index===tileFallbackIndex)loadTileSource(index+1)},6500);
+ }
+ loadTileSource(0);
  window.partnerMap=map;
+ map.whenReady(()=>setTimeout(()=>map.invalidateSize(true),250));
  partnerMarkers=places.map((p,i)=>{
   const html='<div class="pin-card"><small>'+p.type+' · Demo</small><strong>'+p.name+'</strong><em>'+p.quest+'</em><div class="pin-meta"><div>Durasi bermain<b>'+p.duration+'</b></div><div>Jam operasional<b>'+p.hours+'</b></div></div><span class="pin-age">'+p.age+'</span><div class="pin-reward"><b>Reward:</b> '+p.reward+'</div><div class="pin-distance" id="pinDistance'+i+'"></div>'+(p.questCode?'<a class="pin-link" href="https://beta.lakukota.com/partner?q='+p.questCode+'&entry=1">MASUKI QUEST →</a>':'<a class="pin-link" href="#cards" onclick="document.querySelectorAll(\'.card\')['+i+'].scrollIntoView({behavior:\'smooth\',block:\'center\'});return false">LIHAT DETAIL QUEST ↓</a>')+'</div>';
   const marker=L.marker(p.coords).addTo(map).bindPopup(html,{maxWidth:280});
