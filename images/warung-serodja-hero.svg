@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620">
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1c2b25"/><stop offset=".52" stop-color="#57402b"/><stop offset="1" stop-color="#171d25"/></linearGradient>
+ <linearGradient id="light" x2="0" y2="1"><stop stop-color="#f4c47b" stop-opacity=".9"/><stop offset="1" stop-color="#a85c2d" stop-opacity=".08"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#8a5734"/><stop offset="1" stop-color="#38251b"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#f6d18a" stop-opacity=".55"/><stop offset="1" stop-color="#f6d18a" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1200" height="620" fill="url(#bg)"/>
+<rect x="0" y="0" width="460" height="620" fill="#26382d"/>
+<path d="M0 0H460V620H0Z" fill="url(#light)" opacity=".2"/>
+<circle cx="930" cy="110" r="300" fill="url(#glow)"/>
+<path d="M460 0H1200V390H460Z" fill="#39291f"/>
+<path d="M500 0V360M710 0V360M920 0V360M1130 0V360" stroke="#211a16" stroke-width="12" opacity=".65"/>
+<path d="M490 290H1200V410H490Z" fill="url(#wood)"/>
+<path d="M530 315H1160M530 350H1160" stroke="#bd8853" stroke-width="5" opacity=".5"/>
+<rect x="760" y="55" width="190" height="210" rx="8" fill="#171c19" stroke="#b78a51" stroke-width="7"/>
+<path d="M790 235V100H920V235" fill="#314536" stroke="#d0a46a" stroke-width="4"/>
+<path d="M855 100V235M790 165H920" stroke="#d0a46a" stroke-width="4"/>
+<path d="M1010 20L1090 20L1050 130Z" fill="#d69c56" opacity=".55"/>
+<path d="M1015 130H1085" stroke="#e7bd7b" stroke-width="7"/>
+<path d="M1000 130L1100 130L1080 165H1020Z" fill="#e7bd7b" opacity=".8"/>
+<path d="M0 480H1200V620H0Z" fill="#201a16"/>
+<path d="M120 480H800L900 620H0Z" fill="url(#wood)"/>
+<ellipse cx="580" cy="520" rx="350" ry="70" fill="#171411" opacity=".55"/>
+<path d="M290 420H720L780 500H240Z" fill="#a66b3c"/>
+<path d="M320 435H690L735 485H280Z" fill="#d1a16b"/>
+<ellipse cx="510" cy="445" rx="170" ry="28" fill="#f2e1bf"/>
+<ellipse cx="510" cy="438" rx="150" ry="22" fill="#9d5a2c"/>
+<path d="M395 438Q430 390 480 430Q530 385 590 435Q640 410 660 438" fill="#d6a04b"/>
+<circle cx="540" cy="425" r="20" fill="#fff1cb"/>
+<circle cx="540" cy="425" r="11" fill="#e7a83b"/>
+<path d="M830 450H1060V500H830Z" fill="#5c3b28"/>
+<path d="M855 440Q945 400 1035 440" stroke="#e4b978" stroke-width="9" fill="none"/>
+<g fill="#f0cf91"><circle cx="110" cy="120" r="5"/><circle cx="140" cy="160" r="4"/><circle cx="190" cy="95" r="6"/><circle cx="225" cy="185" r="4"/></g>
+<g fill="#b4c28b" opacity=".8"><path d="M90 350q-60-70-85-10q55 15 85 10Z"/><path d="M95 360q-20-90 40-85q-5 55-40 85Z"/><path d="M110 370q40-75 90-35q-40 45-90 35Z"/></g>
+<rect x="38" y="38" width="1124" height="544" fill="none" stroke="#e8c47b" stroke-opacity=".55" stroke-width="2"/>
+<text x="72" y="505" fill="#f4d48e" font-family="Georgia,serif" font-size="22" letter-spacing="7">WARUNG SERODJA</text>
+<text x="72" y="545" fill="#fff0cf" font-family="Georgia,serif" font-size="42">HIDDEN MENU</text>
+</svg>
