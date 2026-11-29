@@ -77,7 +77,7 @@
  buttons.forEach(btn=>btn.addEventListener('click',()=>{category=btn.dataset.filter;buttons.forEach(b=>b.classList.toggle('active',b===btn));render()}));
  search.addEventListener('input',render);
  if(!window.L){locationStatus.textContent='Peta gagal dimuat. Periksa koneksi internet.';return}
- const map=L.map('partnerMap',{scrollWheelZoom:false}).setView([-7.7972,110.3688],13);
+ const map=L.map('partnerMap',{scrollWheelZoom:true}).setView([-7.7972,110.3688],13);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
  window.partnerMap=map;
  partnerMarkers=places.map((p,i)=>{
