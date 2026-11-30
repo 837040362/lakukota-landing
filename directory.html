@@ -60,6 +60,7 @@
  const categoryKey=v=>v==='Hotel & Hospitality'?'hotel':v==='Food & Beverage'?'fnb':'venue';
  const todayKey=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Jakarta',weekday:'long'}).format(new Date()).toLowerCase();
  function hoursText(hours){
+  if(!hours||!Object.keys(hours).length)return 'Belum ditetapkan';
   const slots=hours?.[todayKey]||[];
   return slots.length?slots.map(x=>x.open+'–'+x.close).join(', '):'Tutup hari ini';
  }
