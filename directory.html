@@ -124,8 +124,9 @@
  window.partnerMap=map;
  map.whenReady(()=>setTimeout(()=>map.invalidateSize(true),250));
  partnerMarkers=places.map((p,i)=>{
-  const questLinks=(p.quests||[]).map(q=>q.is_active?'<a class="pin-link" href="https://beta.lakukota.com/partner?q='+encodeURIComponent(q.quest_code)+'&entry=1">'+esc(q.title)+' →</a>':'<span class="pin-link" style="opacity:.6">'+esc(q.title)+' · Tidak aktif</span>').join('');
-  const html='<div class="pin-card"><small>'+esc(p.type)+' · Partner</small><strong>'+esc(p.name)+'</strong><em>'+esc(p.quest)+'</em><div class="pin-meta"><div>Quest tersedia<b>'+(p.quests||[]).length+'</b></div><div>Jam operasional<b>'+esc(p.hours)+'</b></div></div><span class="pin-age">'+esc(p.age)+'</span><div class="pin-reward"><b>Reward:</b> '+esc(p.reward)+'</div><div class="pin-distance" id="pinDistance'+i+'"></div>'+questLinks+'</div>';
+  const popupQuests=p.quests||(p.questCode?[{quest_code:p.questCode,title:p.quest,is_active:true}]:[]);
+  const questLinks=popupQuests.map(q=>q.is_active?'<a class="pin-link" href="https://beta.lakukota.com/partner?q='+encodeURIComponent(q.quest_code)+'&entry=1">'+esc(q.title)+' →</a>':'<span class="pin-link" style="opacity:.6">'+esc(q.title)+' · Tidak aktif</span>').join('');
+  const html='<div class="pin-card"><small>'+esc(p.type)+' · Partner</small><strong>'+esc(p.name)+'</strong><em>'+esc(p.quest)+'</em><div class="pin-meta"><div>Quest tersedia<b>'+popupQuests.length+'</b></div><div>Jam operasional<b>'+esc(p.hours)+'</b></div></div><span class="pin-age">'+esc(p.age)+'</span><div class="pin-reward"><b>Reward:</b> '+esc(p.reward)+'</div><div class="pin-distance" id="pinDistance'+i+'"></div>'+questLinks+'</div>';
   const marker=L.marker(p.coords).addTo(map).bindPopup(html,{maxWidth:280});
   const tip='<span class="tip-name">'+p.name+'</span><span class="tip-quest">'+p.quest+'</span><span class="tip-meta">'+p.type+' · '+p.duration+'</span><span class="tip-status">'+(p.status||'Demo listing')+'</span>';
   marker.bindTooltip(tip,{direction:'top',offset:[0,-12],opacity:1,className:'partner-hover-tip'});
